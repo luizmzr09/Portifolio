@@ -1391,3 +1391,118 @@ button {
     font-size: 12px;
     margin-top: 14px;
 }
+
+
+/* ==============================
+   TÓPICOS EXPANSÍVEIS DE PROJETOS
+============================== */
+.project-topic {
+    margin: 18px 0;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--surface);
+}
+.project-topic > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 24px;
+    cursor: pointer;
+    list-style: none;
+}
+.project-topic > summary::-webkit-details-marker { display: none; }
+.project-topic > summary::marker { content: ""; }
+.project-topic > summary > span:first-child { display: grid; gap: 5px; }
+.project-topic > summary strong {
+    font: 600 18px 'Space Grotesk', sans-serif;
+    color: var(--text);
+}
+.project-topic > summary small {
+    color: var(--muted);
+    font-size: 12px;
+}
+.topic-count {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+.topic-chevron { color: var(--blue); font-size: 21px; transition: transform .2s; }
+.project-topic[open] > summary { border-bottom: 1px solid var(--line); }
+.project-topic[open] .topic-chevron { transform: rotate(180deg); }
+.project-topic > .projects-grid { padding: 22px; }
+.project-topic > .project-category-title { display: none; }
+.project-topic > .topic-placeholder,
+.project-topic > .hardware-intro { padding: 22px 24px 0; }
+.topic-placeholder {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+.placeholder-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    background: var(--surface2);
+    color: var(--blue);
+    font-size: 23px;
+}
+.topic-placeholder h4, .hardware-card h4 {
+    margin: 0 0 8px;
+    font: 600 16px 'Space Grotesk', sans-serif;
+}
+.topic-placeholder p, .hardware-intro p, .hardware-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 10px;
+}
+.topic-placeholder .placeholder-note { font-size: 11px; }
+.hardware-intro { padding-bottom: 18px !important; }
+.hardware-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 0 24px 24px;
+}
+.hardware-card {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface2);
+}
+.hardware-photo {
+    display: grid;
+    place-items: center;
+    min-height: 190px;
+    margin-bottom: 14px;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+    background: var(--bg);
+    font-size: 12px;
+}
+.hardware-card h4 { font-size: 15px; }
+.hardware-card p { margin-bottom: 0; }
+.project-topic summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -4px;
+}
+@media (max-width: 650px) {
+    .project-topic > summary { padding: 18px; }
+    .project-topic > summary strong { font-size: 16px; }
+    .project-topic > summary small { max-width: 230px; }
+    .topic-count { font-size: 10px; gap: 6px; }
+    .project-topic > .projects-grid { padding: 14px; }
+    .hardware-grid { grid-template-columns: 1fr; padding: 0 14px 14px; }
+    .project-topic > .topic-placeholder, .project-topic > .hardware-intro { padding-left: 16px; padding-right: 16px; }
+    .hardware-photo { min-height: 160px; }
+}
