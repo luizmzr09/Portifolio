@@ -12,7 +12,7 @@ Tecnologias utilizadas
 
 Projetos
 
- O portfólio conta com 6 projetos, separados em duas categorias:
+ O portfólio conta com 7 projetos, organizados por categoria:
 
 Projetos em HTML
 - Loja Sonical
@@ -23,6 +23,12 @@ Projetos em C++
 - Banco Tche Tche
 - Campeonato Brasileiro
 - Conversor de Moedas
+
+Banco de dados MySQL
+- Projeto de banco de dados (a ser apresentado na seção MySQL)
+
+Banco de dados MySQL
+- Projeto de banco de dados (a ser apresentado na seção MySQL)
 
 Como utilizei o iframe: O iframe foi usado para abrir os projetos HTML dentro do próprio portfólio, sem precisar abrir outra aba. Quando clicamos em "Abrir projeto", o JavaScript pega o caminho do projeto escolhido e coloca no `src` do iframe, mostrando o site em uma janela que pode ser fechada. Já os projetos em C++ possuem uma simulação de terminal feita com JavaScript, pois  GitHub Pages não executa programas C++ como os HTML.
 

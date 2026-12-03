@@ -534,8 +534,8 @@ button {
 
 .about-grid {
     display: grid;
-    grid-template-columns: .8fr 1.2fr;
-    gap: 70px;
+    grid-template-columns: 1fr;
+    gap: 35px;
     align-items: center;
 }
 
@@ -1480,15 +1480,15 @@ button {
     background: var(--surface2);
 }
 .hardware-photo {
-    display: grid;
-    place-items: center;
-    min-height: 190px;
+    display: block;
+    width: 100%;
+    height: 220px;
     margin-bottom: 14px;
-    border: 1px dashed var(--line);
+    border: 1px solid var(--line);
     border-radius: 10px;
-    color: var(--muted);
+    object-fit: cover;
+    object-position: center;
     background: var(--bg);
-    font-size: 12px;
 }
 .hardware-card h4 { font-size: 15px; }
 .hardware-card p { margin-bottom: 0; }
