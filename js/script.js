@@ -462,3 +462,53 @@ if ("IntersectionObserver" in window) {
         sectionObserver.observe(section);
     });
 }
+
+
+/* ==============================
+   VISUALIZADOR DE IMAGENS
+============================== */
+const imageViewer = document.getElementById("imageViewer");
+const imageViewerImage = document.getElementById("imageViewerImage");
+const imageViewerCaption = document.getElementById("imageViewerCaption");
+const imageViewerClose = document.getElementById("imageViewerClose");
+let lastImageTrigger = null;
+
+function openImageViewer(button) {
+    if (!imageViewer || !imageViewerImage) return;
+    const image = button.querySelector("img");
+    const fullImage = button.dataset.fullImage || image?.src;
+    if (!fullImage) return;
+
+    lastImageTrigger = button;
+    imageViewerImage.src = fullImage;
+    imageViewerImage.alt = button.dataset.imageAlt || image?.alt || "Imagem ampliada";
+    if (imageViewerCaption) {
+        imageViewerCaption.textContent = imageViewerImage.alt;
+    }
+    imageViewer.classList.add("open");
+    imageViewer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    imageViewerClose?.focus();
+}
+
+function closeImageViewer() {
+    if (!imageViewer || !imageViewerImage) return;
+    imageViewer.classList.remove("open");
+    imageViewer.setAttribute("aria-hidden", "true");
+    imageViewerImage.src = "";
+    document.body.style.overflow = "";
+    lastImageTrigger?.focus();
+}
+
+document.querySelectorAll(".gallery-image-button").forEach(button => {
+    button.addEventListener("click", () => openImageViewer(button));
+});
+imageViewerClose?.addEventListener("click", closeImageViewer);
+imageViewer?.addEventListener("click", event => {
+    if (event.target === imageViewer) closeImageViewer();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && imageViewer?.classList.contains("open")) {
+        closeImageViewer();
+    }
+});
