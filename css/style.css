@@ -1658,3 +1658,76 @@ button {
     .hardware-photo { height: 300px; }
     .image-viewer { padding: 58px 12px 18px; }
 }
+
+
+/* Ajustes finais: foto à esquerda e acesso aos arquivos */
+@media (min-width: 851px) {
+    .about-grid {
+        grid-template-columns: minmax(250px, .72fr) minmax(0, 1.28fr);
+        gap: clamp(30px, 5vw, 64px);
+    }
+    .about-photo-card {
+        grid-column: 1;
+        grid-row: 1;
+        width: min(100%, 340px);
+        justify-self: center;
+    }
+    .about-content {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+@media (max-width: 850px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-photo-card {
+        grid-row: 1;
+        justify-self: center;
+    }
+    .about-content {
+        grid-row: 2;
+    }
+}
+.resource-button {
+    min-width: 190px;
+}
+.whatsapp-button {
+    border-color: rgba(37, 211, 102, .45);
+}
+.resume-section {
+    padding: 78px 0 84px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    background: var(--surface2);
+}
+.resume-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.resume-inner h2 {
+    font: 700 clamp(30px, 4vw, 44px)/1.2 'Space Grotesk', sans-serif;
+    letter-spacing: -1.6px;
+    margin: 0 0 13px;
+}
+.resume-inner > p:not(.eyebrow) {
+    color: var(--muted);
+    margin: 0 0 24px;
+    font-size: 14px;
+}
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+@media (max-width: 620px) {
+    .resume-section {
+        padding: 60px 0;
+    }
+    .resume-actions,
+    .resume-actions .button {
+        width: 100%;
+    }
+}
