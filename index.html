@@ -353,6 +353,9 @@
 <details class="project-topic reveal">
 <summary><span><strong>Banco de dados MySQL</strong><small>Consultas, organização e manipulação de dados</small></span><span class="topic-count">1 projeto <span class="topic-chevron" aria-hidden="true">⌄</span></span></summary>
 <div class="hardware-intro"><p>Este projeto foi desenvolvido no MySQL Workbench e reúne etapas da criação e utilização de um banco de dados para uma biblioteca. As imagens mostram desde a criação da estrutura até consultas e operações realizadas nas tabelas.</p></div>
+<div class="mysql-download">
+  <a class="button button-primary" href="assets/Biblioteca.sql" download="Biblioteca.sql">Baixar arquivo do banco de dados (.sql) ↓</a>
+</div>
 <div class="mysql-gallery">
   <article class="mysql-card">
     <button class="gallery-image-button" type="button" data-full-image="assets/mysql-01-criacao-banco.png" data-image-alt="Comandos SQL para criar o banco de dados biblioteca_simples e iniciar a criação das tabelas" aria-label="Ampliar imagem: criação do banco de dados">
@@ -432,23 +435,10 @@
 <div class="contact-actions">
 <a class="button button-primary github-button" href="https://github.com/luizmzr09" rel="noopener noreferrer" target="_blank"><span class="github-mark">⌘</span> Acessar meu GitHub <span>↗</span></a>
 <a class="button button-secondary email-button" href="mailto:Luizmzr09@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">Luizmzr09@gmail.com</a>
-<a class="button button-secondary resource-button" href="assets/Biblioteca.sql" download="Biblioteca.sql">Baixar banco MySQL</a>
-<a class="button button-secondary resource-button" href="assets/Curriculo_Luiz_Gustavo_Mazur_Lins.pdf" download>Baixar currículo PDF</a>
+<button class="button button-secondary resource-button" id="openResumeViewer" type="button">Visualizar currículo</button>
 <a class="button button-secondary resource-button whatsapp-button" href="https://wa.me/5544984461151?text=Ola%21%20Me%20interessei%20em%20seu%20curriculo%2Fportifolio%2C%20podemos%20conversar%3F" rel="noopener noreferrer" target="_blank">Conversar pelo WhatsApp ↗</a>
 </div>
 <p class="contact-email-note">Você também pode entrar em contato por e-mail ou WhatsApp.</p></div>
-</section>
-<!-- CURRÍCULO -->
-<section class="resume-section" id="curriculo">
-  <div class="section-wrap resume-inner reveal">
-    <p class="eyebrow">CURRÍCULO</p>
-    <h2>Conheça minha trajetória.</h2>
-    <p>Confira meu currículo completo ou baixe o PDF para consultar depois.</p>
-    <div class="resume-actions">
-      <a class="button button-primary" href="assets/Curriculo_Luiz_Gustavo_Mazur_Lins.pdf" target="_blank" rel="noopener noreferrer">Visualizar currículo ↗</a>
-      <a class="button button-secondary" href="assets/Curriculo_Luiz_Gustavo_Mazur_Lins.pdf" download>Baixar currículo PDF ↓</a>
-    </div>
-  </div>
 </section>
 </main>
 <footer class="footer">
@@ -476,6 +466,19 @@
 <button class="button button-secondary" id="modalCloseBottom" type="button">Fechar janela</button>
 </div>
 </section>
+</div>
+<div class="resume-viewer" id="resumeViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resumeViewerTitle">
+  <div class="resume-viewer-backdrop" data-close-resume></div>
+  <section class="resume-viewer-panel">
+    <header class="resume-viewer-header">
+      <h2 id="resumeViewerTitle">Currículo — Luiz Gustavo Mazur Lins</h2>
+      <div class="resume-viewer-actions">
+        <a class="button button-primary" href="assets/Curriculo_Luiz_Gustavo_Mazur_Lins.pdf" download>Baixar currículo PDF ↓</a>
+        <button class="resume-viewer-close" id="closeResumeViewer" type="button" aria-label="Fechar currículo">×</button>
+      </div>
+    </header>
+    <iframe class="resume-pdf-frame" src="assets/Curriculo_Luiz_Gustavo_Mazur_Lins.pdf#toolbar=1&navpanes=0" title="Currículo completo de Luiz Gustavo Mazur Lins"></iframe>
+  </section>
 </div>
 <div class="image-viewer" id="imageViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visualização da imagem ampliada">
   <button class="image-viewer-close" type="button" id="imageViewerClose" aria-label="Fechar imagem ampliada">×</button>

@@ -512,3 +512,38 @@ document.addEventListener("keydown", event => {
         closeImageViewer();
     }
 });
+
+
+// Visualizador do currículo em janela dentro do portfólio.
+const resumeViewer = document.getElementById("resumeViewer");
+const openResumeViewer = document.getElementById("openResumeViewer");
+const closeResumeViewer = document.getElementById("closeResumeViewer");
+let lastResumeTrigger = null;
+
+function showResumeViewer() {
+    if (!resumeViewer) return;
+    lastResumeTrigger = document.activeElement;
+    resumeViewer.classList.add("open");
+    resumeViewer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeResumeViewer?.focus();
+}
+
+function hideResumeViewer() {
+    if (!resumeViewer) return;
+    resumeViewer.classList.remove("open");
+    resumeViewer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lastResumeTrigger?.focus();
+}
+
+openResumeViewer?.addEventListener("click", showResumeViewer);
+closeResumeViewer?.addEventListener("click", hideResumeViewer);
+resumeViewer?.querySelectorAll("[data-close-resume]").forEach(element => {
+    element.addEventListener("click", hideResumeViewer);
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && resumeViewer?.classList.contains("open")) {
+        hideResumeViewer();
+    }
+});
